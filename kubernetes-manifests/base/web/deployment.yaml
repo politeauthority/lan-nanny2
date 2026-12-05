@@ -16,7 +16,7 @@ spec:
         - name: harbor-registry
       containers:
         - name: lan-nanny-web
-          image: harbor.squid-ink.us/politeauthority/lan-nanny:latest
+          image: harbor.alix.lol/politeauthority/lan-nanny:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

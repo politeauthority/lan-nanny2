@@ -16,7 +16,7 @@ spec:
         - name: harbor-registry
       initContainers:
         - name: lan-nanny-migrations
-          image: harbor.squid-ink.us/politeauthority/lan-nanny:latest
+          image: harbor.alix.lol/politeauthority/lan-nanny:latest
           imagePullPolicy: IfNotPresent
           env:
             - name: APPLICATION
@@ -55,7 +55,7 @@ spec:
           command: ["python3", "/app/lan_nanny/migrations/migrate.py"]
       containers:
         - name: lan-nanny-api
-          image: harbor.squid-ink.us/politeauthority/lan-nanny:latest
+          image: harbor.alix.lol/politeauthority/lan-nanny:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

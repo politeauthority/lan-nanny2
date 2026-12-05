@@ -5,7 +5,7 @@ resources:
   - ../../base
   # - secrets.yaml
 images:
-  - name: harbor.squid-ink.us/politeauthority/lan-nanny
+  - name: harbor.alix.lol/politeauthority/lan-nanny
     # newTag: stage-latest
     newTag: stage-0.0.0.59
 
