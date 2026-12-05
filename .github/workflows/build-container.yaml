@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: self-hosted
     container:
-      image: harbor.squid-ink.us/politeauthority/polite-cicd:${{ vars.CICD_VERSION }}
+      image: harbor.alix.lol/politeauthority/polite-cicd:${{ vars.CICD_VERSION }}
       credentials:
         username: ${{ vars.HARBOR_USER }}
         password: ${{ secrets.HARBOR_PASSWORD }}
@@ -24,7 +24,7 @@ jobs:
           token: ${{ secrets.PAT }}
       - uses: docker/login-action@v3
         with:
-          registry: harbor.squid-ink.us
+          registry: harbor.alix.lol
           username: ${{ vars.HARBOR_USER }}
           password: ${{ secrets.HARBOR_PASSWORD }}
       - name: Build Container
@@ -40,7 +40,7 @@ jobs:
           TAG_PREFIX="${{ inputs.tag-prefix }}"
 
           # Get image
-          SEARCH_IMAGE="harbor.squid-ink.us/politeauthority/lan-nanny"
+          SEARCH_IMAGE="harbor.alix.lol/politeauthority/lan-nanny"
           IMAGE_ID=$(docker images --filter "reference=${SEARCH_IMAGE}" --format "{{.ID}}")
 
           # Get tag names
@@ -55,15 +55,15 @@ jobs:
           fi
 
           # Tag
-          docker tag ${IMAGE_ID} harbor.squid-ink.us/politeauthority/lan-nanny:${TAG_NAMED}
-          docker tag ${IMAGE_ID} harbor.squid-ink.us/politeauthority/lan-nanny:${TAG_VERSION}
+          docker tag ${IMAGE_ID} harbor.alix.lol/politeauthority/lan-nanny:${TAG_NAMED}
+          docker tag ${IMAGE_ID} harbor.alix.lol/politeauthority/lan-nanny:${TAG_VERSION}
 
           # Push
-          docker push harbor.squid-ink.us/politeauthority/lan-nanny:${TAG_NAMED}
-          docker push harbor.squid-ink.us/politeauthority/lan-nanny:${TAG_VERSION}
+          docker push harbor.alix.lol/politeauthority/lan-nanny:${TAG_NAMED}
+          docker push harbor.alix.lol/politeauthority/lan-nanny:${TAG_VERSION}
 
           echo "# Docker Build" >> $GITHUB_STEP_SUMMARY
-          echo "**Built:** harbor.squid-ink.us/politeauthority/lan-nanny:${TAG_NAMED}" >> $GITHUB_STEP_SUMMARY
-          echo "**Built:** harbor.squid-ink.us/politeauthority/lan-nanny:${TAG_VERSION}" >> $GITHUB_STEP_SUMMARY
+          echo "**Built:** harbor.alix.lol/politeauthority/lan-nanny:${TAG_NAMED}" >> $GITHUB_STEP_SUMMARY
+          echo "**Built:** harbor.alix.lol/politeauthority/lan-nanny:${TAG_VERSION}" >> $GITHUB_STEP_SUMMARY
 
 # End File: politeauthority/lan-nanny/.github/workflows/build-container.yaml

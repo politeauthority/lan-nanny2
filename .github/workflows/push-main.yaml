@@ -34,7 +34,7 @@ jobs:
     runs-on: self-hosted
     needs: [build-container]
     container:
-      image: harbor.squid-ink.us/politeauthority/polite-cicd:${{ vars.CICD_VERSION }}
+      image: harbor.alix.lol/politeauthority/polite-cicd:${{ vars.CICD_VERSION }}
       credentials:
         username: ${{ vars.HARBOR_USER }}
         password: ${{ secrets.HARBOR_PASSWORD }}

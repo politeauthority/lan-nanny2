@@ -14,7 +14,7 @@ spec:
           hostNetwork: true
           containers:
           - name: lan-nanny-scanner
-            image: harbor.squid-ink.us/politeauthority/lan-nanny:latest
+            image: harbor.alix.lol/politeauthority/lan-nanny:latest
             imagePullPolicy: IfNotPresent
             command:
             - /bin/sh

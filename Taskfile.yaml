@@ -12,9 +12,9 @@ tasks:
         mkdir docker/build-files
         cp -r src docker/build-files
         cp -r tests docker/build-files
-        docker build -t harbor.squid-ink.us/politeauthority/lan-nanny \
+        docker build -t harbor.alix.lol/politeauthority/lan-nanny \
           --target dev \
-          --build-arg="DOCKER_REGISTRY=harbor.squid-ink.us/docker-hub" \
+          --build-arg="DOCKER_REGISTRY=harbor.alix.lol/docker-hub" \
           --no-cache docker/
         rm -rf docker/build-files
     silent: False
@@ -79,7 +79,7 @@ tasks:
           -d \
           -p 3001:80 \
           -v ./src:/work/lan_nanny \
-          harbor.squid-ink.us/politeauthority/lan-nanny \
+          harbor.alix.lol/politeauthority/lan-nanny \
           tail -f /dev/null
 
   dev-cp-scanner-examples:
@@ -238,4 +238,4 @@ tasks:
   open-harbor:
     cmds:
       - |
-        open https://harbor.squid-ink.us/harbor/projects/2/repositories/lan-nanny/artifacts-tab
+        open https://harbor.alix.lol/harbor/projects/2/repositories/lan-nanny/artifacts-tab
